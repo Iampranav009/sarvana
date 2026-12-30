@@ -85,3 +85,7 @@ The homepage navigation is transparent over the hero and becomes solid after 32p
 
 ## Current social media clients
 `src/data/socialClients.ts` records five user-confirmed current content/social management clients. `SocialClients` renders their supplied local WebP logos and direct Instagram links on `/services/social-media-ads` and `/work/social-media`. Keep this list separate from creative/community portfolio entries, whose imagery relies on a different data model. Logos are preserved at source resolution; provenance is in `public/logos/social-client-sources.json`. Instagram bios could not be fetched during implementation; descriptions are conservative and do not assert locations or offerings beyond supplied names and branding.
+
+## Community subdomain
+
+The Sarvana community page lives in this repo at the internal route `src/app/community/page.tsx` (styles in `community.css`, scoped under `.comm-page`, exact brand artwork via `Wordmark`). Its only public address is `https://community.sarvanaa.in`: `src/proxy.ts` rewrites the subdomain root to `/community`, redirects `sarvanaa.in/community` to the subdomain, and redirects other main-site paths requested on the subdomain back to `www.sarvanaa.in`. Local and preview hosts can open `/community` directly for verification. The page carries its own header/footer, so `community.css` hides the shared studio header, footer and mobile contact bar on this route only.
